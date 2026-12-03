@@ -1,0 +1,993 @@
+/* ==========================================
+   GUSTAVO FURLAN — PORTFÓLIO
+========================================== */
+
+/* ---------- VARIÁVEIS DE DESIGN ---------- */
+:root {
+    --primary-blue: #0f4cf5;
+    --bg-light: #f4f5f8;
+    --text-dark: #121212;
+    --text-muted: #6e7485;
+    --white: #ffffff;
+    --line: rgba(0, 0, 0, 0.08);
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* ---------- NAVBAR / HEADER ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 24px 48px;
+    background: rgba(244, 245, 248, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.header-socials {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-socials svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    fill: currentColor;
+}
+
+/* Cor azul padrão do projeto para logo, menu e ícones */
+.logo,
+.nav-links a,
+.header-socials a {
+    color: var(--primary-blue);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo:hover,
+.nav-links a:hover,
+.header-socials a:hover {
+    opacity: 0.7;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+}
+
+.hero-left-card {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 60px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-tag,
+.hero-subtag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -2px;
+}
+
+.hero-right-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-right-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-credit {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--white);
+    color: var(--text-dark);
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* ---------- SOBRE ---------- */
+.about-section {
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: start;
+}
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: 1px;
+}
+
+.about-text p {
+    font-size: clamp(28px, 4vw, 54px);
+    font-weight: 600;
+    color: var(--primary-blue);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    max-width: 1100px;
+}
+
+/* ---------- BANNER DE PROJETOS ---------- */
+.banner-blue {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 120px 48px;
+    text-align: center;
+}
+
+.section-label-light {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 24px;
+    opacity: 0.8;
+}
+
+.banner-blue h2 {
+    font-size: clamp(40px, 6vw, 84px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+/* ---------- CARDS DE PROJETOS ---------- */
+.projects-container {
+    padding: 80px 48px;
+}
+
+.project-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+    margin-bottom: 120px;
+    align-items: start;
+}
+
+.project-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+}
+
+.project-title {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.project-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 40px;
+}
+
+.project-media {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-media img {
+    max-height: 650px;
+    object-fit: cover;
+}
+
+.media-footer {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.image-index {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.project-description {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+/* ---------- CONTATO ---------- */
+.cta-section {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 120px 48px;
+}
+
+.cta-content {
+    max-width: 900px;
+}
+
+.cta-subtitle {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 32px;
+    opacity: 0.9;
+}
+
+.cta-link {
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -1px;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.cta-link:hover {
+    transform: translateX(10px);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 48px;
+    background-color: var(--bg-light);
+    border-top: 1px solid var(--line);
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    opacity: 0.7;
+}
+
+/* ==========================================
+   PÁGINA DE DETALHES DO PROJETO
+========================================== */
+.navbar-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 48px;
+    background-color: var(--bg-light);
+    border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+    transition: transform 0.2s;
+}
+
+.back-link:hover {
+    transform: translateX(-4px);
+}
+
+.logo-detail {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.detail-container {
+    padding: 60px 48px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.detail-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    align-items: start;
+}
+
+.detail-category {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.detail-title {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--primary-blue);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+}
+
+.detail-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.detail-description-right p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.detail-carousel-section {
+    width: 100%;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    max-height: 80vh;
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+    height: 80vh;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 76, 245, 0.9);
+    color: var(--white);
+    border: none;
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--primary-blue);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.prev {
+    left: 20px;
+}
+
+.carousel-btn.next {
+    right: 20px;
+}
+
+.detail-carousel-footer {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 14px;
+    z-index: 10;
+}
+
+/* ==========================================
+   RESPONSIVIDADE (TABLET E MOBILE)
+========================================== */
+@media (max-width: 900px) {
+    .hero-section,
+    .about-section,
+    .project-card,
+    .detail-header {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero-left-card,
+    .about-section,
+    .banner-blue,
+    .projects-container,
+    .cta-section,
+    .footer,
+    .navbar-detail,
+    .detail-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .hero-left-card {
+        min-height: 380px;
+    }
+
+    .project-card {
+        margin-bottom: 64px;
+    }
+
+    .project-details {
+        margin-top: 12px;
+    }
+
+    .media-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .carousel-slide {
+        height: 60vh;
+    }
+}
+/* ---------- BOTÃO E MODAL DE SKILLS ---------- */
+.skills-trigger-btn {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 52px; /* Área de toque ergonômica */
+    padding: 14px 28px;
+    background-color: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.skills-trigger-btn:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.skills-trigger-btn .trigger-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Fundo escurecido do Modal */
+.skills-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(18, 18, 18, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.skills-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Janela principal do Modal */
+.skills-modal-window {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    width: 100%;
+    max-width: 640px;
+    border: 1px solid var(--line);
+    padding: 40px;
+    transform: translateY(20px);
+    transition: transform 0.25s ease;
+}
+
+.skills-modal-overlay.active .skills-modal-window {
+    transform: translateY(0);
+}
+
+.skills-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.skills-modal-header h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: -0.5px;
+}
+
+.skills-close-btn {
+    width: 44px; /* Área mínima ergonômica para fechar com o dedo */
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-dark);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skills-close-btn:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+/* Grade de ferramentas */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-item:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+.skill-icon {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(15, 76, 245, 0.08);
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.skill-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.skill-info strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.skill-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+/* ==========================================
+   MOBILE ERGONÔMICO (ZONA DO POLEGAR)
+========================================== */
+@media (max-width: 768px) {
+    /* Botão ocupa largura total para fácil alcance no celular */
+    .skills-trigger-btn {
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    /* No celular, a janela abre ancorada na base da tela (estilo gaveta/bottom sheet) */
+    .skills-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .skills-modal-window {
+        padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+        max-height: 85vh;
+        overflow-y: auto;
+        transform: translateY(100%);
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}/* =========================================
+  /* =========================================
+   PÁGINA INTERNA DE PROJETO (GRID ESBOÇO)
+   ========================================= */
+
+body.project-page {
+    background-color: var(--bg-light);
+    color: var(--primary-blue);
+    font-family: var(--font-main);
+}
+
+/* Tela única fixa sem scroll no desktop */
+@media (min-width: 901px) {
+    body.project-page {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* BARRA SUPERIOR */
+.project-page .navbar-detail {
+    height: 64px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(15, 76, 245, 0.14);
+    flex-shrink: 0;
+}
+
+.project-page .back-link {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-page .back-link:hover {
+    opacity: 0.75;
+    transform: translateX(-3px);
+}
+
+.project-page .logo-detail {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* GRID PRINCIPAL CONFORME DESENHO:
+   Coluna 1 (52%): Título no topo + Imagem embaixo
+   Coluna 2 (48%): Descrição alinhada com o topo da imagem */
+.project-page .detail-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 52% 48%;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "title empty"
+        "image desc";
+    column-gap: 44px;
+    row-gap: 20px;
+    padding: 24px 5%;
+    min-height: 0;
+}
+
+/* QUADRADO VERMELHO: TÍTULO */
+.project-page .detail-meta-left {
+    grid-area: title;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.project-page .detail-category {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary-blue);
+    opacity: 0.85;
+}
+
+.project-page .detail-title {
+    font-size: clamp(36px, 3.6vw, 54px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+.project-page .detail-year {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary-blue);
+    opacity: 0.75;
+}
+
+/* QUADRADO VERDE: CARROSSEL DE IMAGENS */
+.project-page .detail-carousel-section {
+    grid-area: image;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.project-page .carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #0b0b0d;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-page .carousel-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-page .carousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Preenche todo o quadrado verde sem bordas sobrando */
+}
+
+.project-page .carousel-slide.active {
+    display: block;
+}
+
+/* BOTÕES AZUIS E CONTADOR */
+.project-page .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    transition: opacity 0.2s ease;
+}
+
+.project-page .carousel-btn:hover {
+    opacity: 0.85;
+}
+
+.project-page .carousel-btn.prev { left: 16px; }
+.project-page .carousel-btn.next { right: 16px; }
+
+.project-page .detail-carousel-footer {
+    position: absolute;
+    bottom: 14px;
+    right: 16px;
+    background-color: var(--bg-light);
+    color: var(--primary-blue);
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 3;
+}
+
+/* QUADRADO AMARELO: DESCRIÇÃO NO LADO DIREITO */
+.project-page .detail-description-right {
+    grid-area: desc;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(15, 76, 245, 0.22);
+}
+
+.project-page .detail-description-right p {
+    font-size: clamp(16px, 1.35vw, 21px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+/* RODAPÉ COMPACTO EM LINHA ÚNICA */
+.project-page .footer {
+    height: 44px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(15, 76, 245, 0.14);
+    flex-shrink: 0;
+}
+
+.project-page .footer-left {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--primary-blue);
+    opacity: 0.8;
+}
+
+/* RESPONSIVO MOBILE */
+@media (max-width: 900px) {
+    .project-page .detail-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .project-page .carousel-container {
+        height: 52vh;
+    }
+
+    .project-page .footer {
+        height: auto;
+        padding: 20px 5%;
+    }
+
+    .project-page .footer-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
